@@ -36,7 +36,7 @@ var (
 		"SHA-256":     sha256.New,
 		"SHA-512":     sha512.New,
 		"CRC-32":      crc32NewIEEE,
-		"BLAKE2b-512": blake2bNew512,
+		"BLAKE2B-512": blake2bNew512,
 	}
 
 	// Default hash algorithms.

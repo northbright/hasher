@@ -23,7 +23,7 @@ func ExampleSupportedHashAlgs() {
 	}
 
 	// Output:
-	// 0: BLAKE2b-512
+	// 0: BLAKE2B-512
 	// 1: CRC-32
 	// 2: MD5
 	// 3: SHA-1
@@ -68,7 +68,7 @@ func ExampleComputeChecksumsBufferWithProgress() {
 	defer resp2.Body.Close()
 
 	ctx := context.Background()
-	algs := []string{"MD5", "SHA-1", "SHA-256"}
+	algs := []string{"MD5", "SHA-1", "SHA-256", "BLAKE2b-512"}
 	buf := make([]byte, 1024*640)
 
 	n, checksums, err := hasher.ComputeChecksumsBufferWithProgress(
