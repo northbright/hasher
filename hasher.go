@@ -14,6 +14,7 @@ import (
 	"strings"
 
 	"github.com/northbright/iocopy"
+	"golang.org/x/crypto/blake2b"
 )
 
 // crc32NewIEEE is a wrapper of crc32.NewIEEE.
@@ -22,13 +23,20 @@ func crc32NewIEEE() hash.Hash {
 	return hash.Hash(crc32.NewIEEE())
 }
 
+// blake2bNew512 is a wrapper of blake2b.New512.
+func blake2bNew512() hash.Hash {
+	h, _ := blake2b.New512(nil)
+	return h
+}
+
 var (
 	hashAlgsToNewFuncs = map[string]func() hash.Hash{
-		"MD5":     md5.New,
-		"SHA-1":   sha1.New,
-		"SHA-256": sha256.New,
-		"SHA-512": sha512.New,
-		"CRC-32":  crc32NewIEEE,
+		"MD5":         md5.New,
+		"SHA-1":       sha1.New,
+		"SHA-256":     sha256.New,
+		"SHA-512":     sha512.New,
+		"CRC-32":      crc32NewIEEE,
+		"BLAKE2b-512": blake2bNew512,
 	}
 
 	// Default hash algorithms.
