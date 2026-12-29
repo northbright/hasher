@@ -8,6 +8,7 @@ hasher is a [Golang](https://golang.org) package provides functions to compute h
 * `SHA-256`
 * `SHA-512`
 * `CRC-32`
+* `BLAKE2b-512`
 
 ## Docs
 * <https://pkg.go.dev/github.com/northbright/hasher>
